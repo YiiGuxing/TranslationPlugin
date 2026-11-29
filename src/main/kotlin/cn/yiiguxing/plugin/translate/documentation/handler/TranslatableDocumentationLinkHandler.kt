@@ -23,6 +23,7 @@ private val LOG = logger<TranslatableDocumentationLinkHandler>()
 
 class TranslatableDocumentationLinkHandler : DocumentationLinkHandler {
 
+    @Suppress("OverrideOnly")
     override fun resolveLink(target: DocumentationTarget, url: String): LinkResolveResult? {
         if (target !is TranslatableDocumentationTarget) {
             return null
@@ -44,7 +45,7 @@ class TranslatableDocumentationLinkHandler : DocumentationLinkHandler {
         }
     }
 
-    @Suppress("UnstableApiUsage")
+    @Suppress("JetBrainsInternalApiUsage", "OverrideOnly")
     override fun contentUpdater(target: DocumentationTarget, url: String): ContentUpdater? {
         if (target !is TranslatableDocumentationTarget) {
             return null
@@ -57,7 +58,7 @@ class TranslatableDocumentationLinkHandler : DocumentationLinkHandler {
 
 
 private inline fun <T> resolve(block: DocumentationLinkHandler.() -> T?): T? {
-    @Suppress("UnstableApiUsage")
+    @Suppress("JetBrainsInternalApiUsage")
     for (handler in DocumentationLinkHandler.EP_NAME.extensionList) {
         ProgressManager.checkCanceled()
         if (handler is TranslatableDocumentationLinkHandler) {
@@ -90,7 +91,9 @@ private fun handleResolvedTarget(
     resolved: LinkResolveResult
 ): LinkResolveResult {
     val target: DocumentationTarget = TARGET_PROPERTY.getAs(resolved) ?: return resolved
-    return LinkResolveResult.resolvedTarget(createTranslatableDocumentationTarget(originTarget, target))
+    val translatableTarget = target as? TranslatableDocumentationTarget
+        ?: createTranslatableDocumentationTarget(originTarget, target)
+    return LinkResolveResult.resolvedTarget(translatableTarget)
 }
 
 
@@ -134,7 +137,9 @@ private suspend fun handleAsyncResolvedTarget(
         val target = pointer.dereference() as? DocumentationTarget
             ?: return@readAction resolved
 
-        LinkResolveResult.Async.resolvedTarget(createTranslatableDocumentationTarget(originTarget, target))
+        val translatableTarget = target as? TranslatableDocumentationTarget
+            ?: createTranslatableDocumentationTarget(originTarget, target)
+        LinkResolveResult.Async.resolvedTarget(translatableTarget)
     }
 }
 

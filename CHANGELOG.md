@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [3.9.4] (2026/11/29)
+
+- Bug fixes.
+- Bug 修复
+
 ## [3.9.3] (2026/10/13)
 
 - Migrated EdgeTTS to the new API endpoint.
@@ -645,7 +650,8 @@
 - 支持单词拆分。翻译变量名或方法名时更方便
 - Bug修复
 
-[Unreleased]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.3...HEAD
+[Unreleased]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.4...HEAD
+[3.9.4]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.3...v3.9.4
 [3.9.3]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.2...v3.9.3
 [3.9.2]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.1...v3.9.2
 [3.9.1]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.0...v3.9.1
