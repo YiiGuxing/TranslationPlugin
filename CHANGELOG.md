@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Bug fixes.
+- Bug 修复
+
 ## [3.9.3] (2026/10/13)
 
 - Migrated EdgeTTS to the new API endpoint.
