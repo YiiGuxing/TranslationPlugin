@@ -68,7 +68,7 @@ internal class BingTranslator(
         object : AsyncExpiringData<BingAuthentication>(scope) {
             override suspend fun load(): BingAuthentication {
                 val html = withContext(Dispatchers.IO) {
-                    HttpRequests.request(BING_TRANSLATOR_URL).setUserAgent().readString()
+                    HttpRequests.request(BING_TRANSLATOR_URL).setUserAgent(includeEdge = false).readString()
                 }
                 return parseBingAuthentication(html)
             }
@@ -262,7 +262,7 @@ internal class BingTranslator(
                 contentType = Http.MIME_TYPE_FORM,
                 data = formData,
                 cacheKey = cacheKey(BING_TRANSLATOR_API_URL, params)
-            ) { setUserAgent() }?.firstOrNull()
+            ) { setUserAgent(includeEdge = false) }?.firstOrNull()
         }
     }
 
@@ -295,7 +295,7 @@ internal class BingTranslator(
                     data = formData,
                     cacheKey = cacheKey(BING_SPELLCHECK_API_URL, params)
                 ) {
-                    setUserAgent()
+                    setUserAgent(includeEdge = false)
                 }
                 ?.correctedText
                 ?.takeIf { it.isNotBlank() }
@@ -348,7 +348,7 @@ internal class BingTranslator(
                 data = formData,
                 cacheKey = cacheKey(BING_DICTIONARY_LOOKUP_API_URL, params),
                 typeOfT = type<List<DictionaryLookup>>()
-            ) { setUserAgent() }?.firstOrNull()
+            ) { setUserAgent(includeEdge = false) }?.firstOrNull()
         }
     }
 
@@ -390,7 +390,7 @@ internal class BingTranslator(
                 cacheKey = cacheKey(BING_EXAMPLE_API_URL, params),
                 typeOfT = type<List<DictionaryExample>>()
             ) {
-                setUserAgent()
+                setUserAgent(includeEdge = false)
             }
         }
     }
