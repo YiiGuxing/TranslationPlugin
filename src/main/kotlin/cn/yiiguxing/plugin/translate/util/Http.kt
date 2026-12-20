@@ -24,7 +24,7 @@ object Http {
 
     const val MIME_TYPE_FORM = "application/x-www-form-urlencoded"
 
-    const val DEFAULT_CHROMIUM_VERSION = "155.0.4283.45"
+    const val DEFAULT_CHROMIUM_VERSION = "159.0.8154.59"
 
     const val DEFAULT_MAX_REDIRECTS = 5
 
@@ -270,7 +270,11 @@ object Http {
         }
         ?: DEFAULT_CHROMIUM_VERSION
 
-    fun getUserAgent(): String {
+    fun getUserAgent(
+        includeChrome: Boolean = true,
+        includeSafari: Boolean = true,
+        includeEdge: Boolean = true
+    ): String {
         val chromiumMajorVersion = getAgentChromiumVersion().substringBefore('.').toInt()
         val chrome = "Chrome/$chromiumMajorVersion.0.0.0"
         val edge = "Edg/$chromiumMajorVersion.0.0.0"
@@ -278,10 +282,30 @@ object Http {
         val appleWebKit = "AppleWebKit/537.36"
         val mozilla = "Mozilla/5.0"
         val systemInfo = "Windows NT ${if (SystemInfoRt.isWindows) SystemInfoRt.OS_VERSION else "10.0"}; Win64; x64"
-        return "$mozilla ($systemInfo) $appleWebKit (KHTML, like Gecko) $chrome $safari $edge"
+        return buildList {
+            add(mozilla)
+            add("($systemInfo)")
+            add(appleWebKit)
+            add("(KHTML, like Gecko)")
+            if (includeChrome) {
+                add(chrome)
+            }
+            if (includeSafari) {
+                add(safari)
+            }
+            if (includeEdge) {
+                add(edge)
+            }
+        }.joinToString(" ")
     }
 
-    fun RequestBuilder.setUserAgent(): RequestBuilder = apply { userAgent(getUserAgent()) }
+    fun RequestBuilder.setUserAgent(
+        includeChrome: Boolean = true,
+        includeSafari: Boolean = true,
+        includeEdge: Boolean = true
+    ): RequestBuilder = apply {
+        userAgent(getUserAgent(includeChrome, includeSafari, includeEdge))
+    }
 
     fun RequestBuilder.pluginUserAgent(): RequestBuilder = apply { userAgent(PLUGIN_USER_AGENT) }
 }
