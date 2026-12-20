@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [3.9.5] (2026/12/20)
+
 - Bug fixes.
 - Bug 修复
 
@@ -653,7 +655,8 @@
 - 支持单词拆分。翻译变量名或方法名时更方便
 - Bug修复
 
-[Unreleased]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.4...HEAD
+[Unreleased]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.5...HEAD
+[3.9.5]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.4...v3.9.5
 [3.9.4]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.3...v3.9.4
 [3.9.3]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.2...v3.9.3
 [3.9.2]: https://github.com/YiiGuxing/TranslationPlugin/compare/v3.9.1...v3.9.2
